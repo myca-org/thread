@@ -13,6 +13,7 @@ import { AppShell } from "@/components/AppShell";
 import { ChannelBadge, formatRelativeTime } from "@/components/ChannelBadge";
 import { ThreadLogo } from "@/components/ThreadLogo";
 import type { ChannelType, LifecycleStage } from "@/lib/types";
+import { ROOT_SITE_URL } from "@/lib/urls";
 
 type RangeKey = "today" | "7d" | "30d";
 
@@ -480,8 +481,8 @@ export default function DashboardPage() {
                   </span>
                 </div>
 
-                <Link
-                  href="/myca"
+                <a
+                  href={ROOT_SITE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#ededf0] bg-[#fafafa] px-3 py-1 text-[11.5px] font-medium text-[#52525b] transition-colors hover:bg-[#f4f4f6] hover:text-[#111216]"
@@ -489,7 +490,7 @@ export default function DashboardPage() {
                   <span className="h-1.5 w-1.5 rounded-full bg-[#247bc7]" />
                   <span>MYCA Parent</span>
                   <ArrowUpRight className="h-3 w-3" />
-                </Link>
+                </a>
               </div>
 
               {/* Inline 6-KPI Strip */}

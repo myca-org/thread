@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import type { ChannelHealth, ChannelType, WorkspaceSettings } from "@/lib/types";
 import { ThreadLogo } from "@/components/ThreadLogo";
+import { ROOT_SITE_URL } from "@/lib/urls";
 
 interface OverviewData {
   settings: WorkspaceSettings | null;
@@ -272,7 +273,7 @@ export function AppShell({
             Landing
           </Link>
           <a
-            href="/myca"
+            href={ROOT_SITE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-1 items-center justify-end gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium text-[#71717a] transition-colors hover:bg-[#f4f4f6] hover:text-[#111216]"

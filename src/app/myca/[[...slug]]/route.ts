@@ -1,10 +1,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { ROOT_SITE_URL } from "@/lib/urls";
 
 export const dynamic = "force-dynamic";
 
-const MYCA_DIR = path.resolve(process.cwd(), "..", "myca");
+function resolveLocalRootDir(): string | null {
+  if (process.env.VERCEL) {
+    return null;
+  }
+  for (const folder of ["root", "myca"]) {
+    const candidate = path.resolve(/*turbopackIgnore: true*/ process.cwd(), "..", folder);
+    if (fs.existsSync(/*turbopackIgnore: true*/ candidate)) {
+      return candidate;
+    }
+  }
+  return null;
+}
 
 const MIME_TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -20,19 +32,27 @@ const MIME_TYPES: Record<string, string> = {
 };
 
 /**
- * Serves the sibling `../myca` folder directly so MYCA and MYCA Thread stay linked live.
+ * Serves the sibling `../root` folder locally and redirects to ROOT_SITE_URL when deployed separately.
  */
 export async function GET(
   _req: Request,
   context: { params: Promise<{ slug?: string[] }> }
 ) {
   const { slug } = await context.params;
+  const localRootDir = resolveLocalRootDir();
+
+  if (!localRootDir) {
+    const targetPath = slug && slug.length > 0 ? `/${slug.join("/")}` : "/";
+    const destination = new URL(targetPath, ROOT_SITE_URL);
+    return NextResponse.redirect(destination, 308);
+  }
+
   const segments = slug && slug.length > 0 ? slug : ["index.html"];
-  const requestedPath = path.resolve(MYCA_DIR, ...segments);
+  const requestedPath = path.resolve(/*turbopackIgnore: true*/ localRootDir, ...segments);
 
   if (
-    requestedPath !== MYCA_DIR &&
-    !requestedPath.startsWith(`${MYCA_DIR}${path.sep}`)
+    requestedPath !== localRootDir &&
+    !requestedPath.startsWith(`${localRootDir}${path.sep}`)
   ) {
     return new NextResponse("Forbidden", { status: 403 });
   }

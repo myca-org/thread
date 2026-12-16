@@ -28,6 +28,7 @@ import {
   PricingSection,
   ShowcaseFrame,
 } from "@/components/LandingShowcase";
+import { ROOT_SITE_URL } from "@/lib/urls";
 import { Reveal } from "@/components/LandingAnimations";
 import { ThreadLogo } from "@/components/ThreadLogo";
 
@@ -133,9 +134,9 @@ export default function LandingPage() {
             <a href="#faq" className="transition-colors hover:text-white">
               FAQ
             </a>
-            <Link href="/myca" className="transition-colors hover:text-white">
+            <a href={ROOT_SITE_URL} className="transition-colors hover:text-white">
               MYCA
-            </Link>
+            </a>
           </div>
 
           <div className="flex items-center gap-3">
@@ -157,8 +158,8 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section className="mx-auto max-w-[920px] px-4 pt-16 text-center sm:px-6 sm:pt-20">
-        <Link
-          href="/myca"
+        <a
+          href={ROOT_SITE_URL}
           className="animate-hero-enter inline-flex items-center gap-2 rounded-full border border-[#ededf0] bg-[#fafafa] px-2.5 py-1 text-[12px] font-medium text-[#247bc7] transition-colors hover:bg-[#f4f4f6]"
         >
           <span className="rounded-full bg-[#247bc7] px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
@@ -166,7 +167,7 @@ export default function LandingPage() {
           </span>
           <span className="text-[#1b609d]">Built by MYCA · Flat $49/mo</span>
           <ChevronRight className="h-3.5 w-3.5 text-[#247bc7]" />
-        </Link>
+        </a>
 
         <h1
           className="animate-hero-enter mx-auto mt-7 max-w-[14ch] text-[44px] leading-[1.03] font-bold tracking-[-0.04em] text-[#111216] sm:text-[64px]"
@@ -851,9 +852,9 @@ export default function LandingPage() {
             <div className="font-semibold text-[#111216]">Parent Company</div>
             <ul className="space-y-1.5 text-[#71717a]">
               <li>
-                <Link href="/myca" className="hover:text-[#111216]">
+                <a href={ROOT_SITE_URL} className="hover:text-[#111216]">
                   MYCA Holding
-                </Link>
+                </a>
               </li>
               <li>
                 <Link href="/settings" className="hover:text-[#111216]">
