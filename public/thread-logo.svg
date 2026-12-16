@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="88" fill="#e9f3fc" />
+  <g fill="#247bc7" transform="translate(200, 200)">
+    <path fill-rule="evenodd" d="M 0,-70 A 70,70 0 1,0 0,70 A 70,70 0 1,0 0,-70 Z M 0,-36 A 36,36 0 1,1 0,36 A 36,36 0 1,1 0,-36 Z" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(0)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(30)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(60)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(90)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(120)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(150)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(180)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(210)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(240)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(270)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(300)" />
+    <rect x="-17" y="-158" width="34" height="100" rx="2" transform="rotate(330)" />
+  </g>
+</svg>
