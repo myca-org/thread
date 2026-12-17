@@ -79,49 +79,47 @@ export default function BookingsPage() {
 
   return (
     <AppShell
-      title="Native Appointment Scheduling"
-      subtitle="Built-in calendar booking + automatic WhatsApp 24h reminders — no Calendly tax needed"
+      title="Bookings & Calendar"
+      subtitle="Native appointment scheduling with automatic WhatsApp 24h reminders"
       actions={
         <button
           type="button"
           onClick={copyBookingLink}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-[12px] font-medium text-ink hover:bg-subtle"
+          className="inline-flex items-center gap-1.5 rounded-[6px] border border-hairline bg-surface px-3 py-1 text-[12px] font-medium text-ink hover:bg-subtle"
         >
           {copiedLink ? (
             <>
-              <Check className="h-3.5 w-3.5 text-emerald-brand" />
+              <Check className="h-3.5 w-3.5 text-[#1f8a4c] dark:text-[#4ade80]" />
               <span>Link Copied</span>
             </>
           ) : (
             <>
-              <Copy className="h-3.5 w-3.5 text-emerald-brand" />
+              <Copy className="h-3.5 w-3.5 text-[#1a73ff] dark:text-[#60a5fa]" />
               <span>Copy Booking Link</span>
             </>
           )}
         </button>
       }
     >
-      <div className="grid gap-5 p-4 lg:grid-cols-12 lg:p-6">
+      <div className="grid gap-5 p-5 lg:grid-cols-12 lg:p-6">
         {/* Book Meeting Form */}
         <form
           onSubmit={handleCreate}
-          className="space-y-4 rounded-xl border border-hairline bg-surface p-5 lg:col-span-4"
+          className="space-y-4 rounded-[8px] border border-hairline bg-surface p-5 lg:col-span-4"
         >
           <div className="flex items-center gap-2">
-            <Plus className="h-4 w-4 text-emerald-brand" />
-            <h2 className="font-display text-[15px] font-semibold text-ink">
-              Schedule Appointment
-            </h2>
+            <Plus className="h-4 w-4 text-[#1a73ff] dark:text-[#60a5fa]" />
+            <h2 className="text-[15px] font-semibold text-ink">Schedule Appointment</h2>
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
               Contact
             </label>
             <select
               value={contactId}
               onChange={(e) => setContactId(e.target.value)}
-              className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-[13px] outline-none focus:border-emerald-brand"
+              className="w-full rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-[13px] outline-none focus:border-[#1a73ff]"
             >
               {contacts.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -132,32 +130,32 @@ export default function BookingsPage() {
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
               Meeting Title
             </label>
             <input
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-[13px] outline-none focus:border-emerald-brand"
+              className="w-full rounded-[6px] border border-hairline bg-canvas px-3 py-2 text-[13px] outline-none focus:border-[#1a73ff]"
             />
           </div>
 
           <div>
-            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
               Date & Time
             </label>
             <input
               type="datetime-local"
               value={scheduledFor}
               onChange={(e) => setScheduledFor(e.target.value)}
-              className="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 font-mono text-[12px] outline-none focus:border-emerald-brand"
+              className="w-full rounded-[6px] border border-hairline bg-canvas px-3 py-2 font-mono text-[12px] outline-none focus:border-[#1a73ff]"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-emerald-brand px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-[#1d66a7]"
+            className="w-full rounded-[6px] bg-[#1a73ff] px-4 py-2.5 text-[13px] font-semibold text-white hover:bg-[#005ce6]"
           >
             Confirm & Send WhatsApp Reminder
           </button>
@@ -168,25 +166,23 @@ export default function BookingsPage() {
           {bookings.map((bk) => (
             <div
               key={bk.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-hairline bg-surface p-4"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-[8px] border border-hairline bg-surface p-4"
             >
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#e9f3fc] text-emerald-brand">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#eef4ff] dark:bg-[#1a2842] text-[#1a73ff] dark:text-[#60a5fa]">
                   <CalendarClock className="h-5 w-5" />
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-display text-[14px] font-semibold text-ink">
-                      {bk.title}
-                    </h3>
+                    <h3 className="text-[14px] font-semibold text-ink">{bk.title}</h3>
                     <ChannelBadge channel={bk.channel} compact />
                     <span
                       className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                         bk.status === "confirmed"
-                          ? "bg-[#e9f3fc] text-emerald-brand"
+                          ? "bg-[#eef4ff] dark:bg-[#1a2842] text-[#1a73ff] dark:text-[#60a5fa]"
                           : bk.status === "completed"
                           ? "bg-subtle text-ink-secondary"
-                          : "bg-[#fdf0ea] text-terracotta"
+                          : "bg-[#ffebee] dark:bg-[#36191b] text-[#e53935] dark:text-[#f87171]"
                       }`}
                     >
                       {bk.status}
@@ -199,9 +195,7 @@ export default function BookingsPage() {
                     </span>{" "}
                     ({bk.duration_mins}m)
                   </div>
-                  {bk.notes && (
-                    <p className="mt-1 text-[11.5px] text-ink-muted">{bk.notes}</p>
-                  )}
+                  {bk.notes && <p className="mt-1 text-[11.5px] text-ink-muted">{bk.notes}</p>}
                 </div>
               </div>
 
@@ -211,14 +205,14 @@ export default function BookingsPage() {
                     <button
                       type="button"
                       onClick={() => handleUpdateStatus(bk.id, "completed")}
-                      className="rounded-lg border border-hairline px-2.5 py-1.5 text-[11px] font-medium text-ink hover:bg-subtle"
+                      className="rounded-[6px] border border-hairline px-2.5 py-1.5 text-[11.5px] font-medium text-ink hover:bg-subtle"
                     >
                       Mark Done
                     </button>
                     <button
                       type="button"
                       onClick={() => handleUpdateStatus(bk.id, "cancelled")}
-                      className="rounded-lg border border-hairline px-2.5 py-1.5 text-[11px] font-medium text-terracotta hover:bg-[#fdf0ea]"
+                      className="rounded-[6px] border border-hairline px-2.5 py-1.5 text-[11.5px] font-medium text-[#e53935] dark:text-[#f87171] hover:bg-[#ffebee]"
                     >
                       Cancel
                     </button>

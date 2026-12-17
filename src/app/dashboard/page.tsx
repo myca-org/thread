@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ChannelBadge, formatRelativeTime } from "@/components/ChannelBadge";
-import { ThreadLogo } from "@/components/ThreadLogo";
 import type { ChannelType, LifecycleStage } from "@/lib/types";
 import { ROOT_SITE_URL } from "@/lib/urls";
 
@@ -137,23 +136,23 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
     <div className="relative mt-6 select-none">
       {activePoint && activeCoord && (
         <div
-          className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-xl border border-[#ededf0] bg-white px-3 py-2 text-[11px] shadow-md"
+          className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-lg border border-hairline bg-surface px-3 py-2 text-[11px] shadow-md"
           style={{
             left: `${Math.min(88, Math.max(12, (activeCoord.x / width) * 100))}%`,
           }}
         >
-          <div className="font-semibold text-[#111216]">{activePoint.label}</div>
-          <div className="mt-1 flex items-center gap-3 tabular-nums text-[#52525b]">
+          <div className="font-semibold text-ink">{activePoint.label}</div>
+          <div className="mt-1 flex items-center gap-3 tabular-nums text-ink-secondary">
             <span className="flex items-center gap-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#247bc7]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1a73ff]" />
               {activePoint.people} contacts
             </span>
             <span className="flex items-center gap-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#d4d4d8]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]" />
               {activePoint.activity} msgs
             </span>
             {activePoint.revenue > 0 && (
-              <span className="flex items-center gap-1 font-semibold text-[#16a34a]">
+              <span className="flex items-center gap-1 font-semibold text-[#1f8a4c] dark:text-[#4ade80]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
                 ${activePoint.revenue.toLocaleString()}
               </span>
@@ -172,7 +171,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
           y1={padTop + plotH}
           x2={width - padX}
           y2={padTop + plotH}
-          stroke="#f1f1f4"
+          className="stroke-[#eef1f5] dark:stroke-[#27303f]"
           strokeWidth="1"
         />
 
@@ -186,7 +185,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
                 y1={18}
                 x2={x}
                 y2={padTop + plotH}
-                stroke="#e4e4e7"
+                className="stroke-[#e2e7ee] dark:stroke-[#27303f]"
                 strokeDasharray="3 3"
                 strokeWidth="1"
               />
@@ -194,8 +193,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
                 cx={x}
                 cy={12}
                 r={9.5}
-                fill="#fafafa"
-                stroke="#e4e4e7"
+                className="fill-[#f7f9fc] stroke-[#e2e7ee] dark:fill-[#161b22] dark:stroke-[#27303f]"
                 strokeWidth="1"
               />
             </g>
@@ -205,16 +203,15 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
         <path
           d={activityPath}
           fill="none"
-          stroke="#e4e4e7"
           strokeWidth="2.2"
           strokeLinecap="round"
-          className="animate-line-draw"
+          className="animate-line-draw stroke-[#dfe5ee] dark:stroke-[#334155]"
         />
 
         <path
           d={peoplePath}
           fill="none"
-          stroke="#247bc7"
+          stroke="#1a73ff"
           strokeWidth="2.3"
           strokeLinecap="round"
           className="animate-line-draw"
@@ -230,7 +227,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
                 cx={x}
                 cy={padTop + plotH + 8}
                 r={1.6}
-                fill="#d4d4d8"
+                fill="#cdd6e2"
               />
             );
           }
@@ -262,7 +259,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
               cx={activeCoord.x}
               cy={activeCoord.y}
               r={4.5}
-              fill="#247bc7"
+              fill="#1a73ff"
               stroke="#ffffff"
               strokeWidth="2"
             />
@@ -288,10 +285,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
 
         {points.map((pt, i) => {
           const showLabel =
-            points.length <= 8 ||
-            i === 0 ||
-            i === points.length - 1 ||
-            i % 2 === 0;
+            points.length <= 8 || i === 0 || i === points.length - 1 || i % 2 === 0;
           if (!showLabel) return null;
           const x = padX + i * stepX;
           return (
@@ -300,7 +294,7 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
               x={x}
               y={height - 6}
               textAnchor="middle"
-              className="fill-[#a1a1aa] text-[10px]"
+              className="fill-[#8a95a5] text-[10px]"
             >
               {pt.label}
             </text>
@@ -318,17 +312,15 @@ function TimelineChart({ points }: { points: TimelinePoint[] }) {
               style={{ left: `${leftPct}%` }}
               className="absolute top-0.5 -translate-x-1/2"
               title={
-                pt.channelEvent === "whatsapp"
-                  ? "WhatsApp spike"
-                  : "LinkedIn spike"
+                pt.channelEvent === "whatsapp" ? "WhatsApp spike" : "LinkedIn spike"
               }
             >
               {pt.channelEvent === "whatsapp" ? (
-                <MessageCircle className="h-3 w-3 text-[#16a34a]" />
+                <MessageCircle className="h-3 w-3 text-[#1f8a4c] dark:text-[#4ade80]" />
               ) : pt.channelEvent === "linkedin" ? (
-                <Briefcase className="h-3 w-3 text-[#247bc7]" />
+                <Briefcase className="h-3 w-3 text-[#1a73ff] dark:text-[#60a5fa]" />
               ) : (
-                <Zap className="h-3 w-3 text-[#eab308]" />
+                <Zap className="h-3 w-3 text-[#fb8c00]" />
               )}
             </span>
           );
@@ -347,7 +339,7 @@ function ExperienceRing({ score }: { score: number }) {
     circumference - (Math.max(0, Math.min(100, score)) / 100) * circumference;
 
   const ringColor =
-    score >= 90 ? "#22c55e" : score >= 70 ? "#eab308" : "#ef4444";
+    score >= 90 ? "#22c55e" : score >= 70 ? "#fb8c00" : "#e53935";
 
   return (
     <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
@@ -357,7 +349,7 @@ function ExperienceRing({ score }: { score: number }) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#ececf0"
+          className="stroke-[#e2e7ee] dark:stroke-[#27303f]"
           strokeWidth={stroke}
         />
         <circle
@@ -372,7 +364,7 @@ function ExperienceRing({ score }: { score: number }) {
           strokeLinecap="round"
         />
       </svg>
-      <span className="absolute text-[14px] font-semibold tabular-nums text-[#111216]">
+      <span className="absolute text-[14px] font-semibold tabular-nums text-ink">
         {score}
       </span>
     </div>
@@ -425,355 +417,353 @@ export default function DashboardPage() {
   return (
     <AppShell
       title="Dashboard"
-      subtitle="Revenue-first overview of contacts, messaging activity, and AI resolution"
+      hideHeader
       onSimulatedInbound={() => loadDashboard(range)}
-      actions={
-        <div className="flex items-center gap-2">
-          <div className="flex items-center rounded-full bg-[#f4f4f6] p-0.5 text-[11.5px] font-medium">
-            {(
-              [
-                { key: "today", label: "Today" },
-                { key: "7d", label: "7D" },
-                { key: "30d", label: "30D" },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.key}
-                type="button"
-                onClick={() => setRange(opt.key)}
-                className={`rounded-full px-3 py-1 transition-colors ${
-                  range === opt.key
-                    ? "bg-white font-semibold text-[#111216] shadow-xs"
-                    : "text-[#71717a] hover:text-[#111216]"
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-          <Link
-            href="/inbox"
-            className="hidden items-center gap-1 rounded-full bg-[#247bc7] px-3.5 py-1.5 text-[11.5px] font-medium text-white transition-colors hover:bg-[#1d66a7] sm:inline-flex"
-          >
-            <span>Open Inbox</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-      }
     >
-      <div className="mx-auto max-w-[1120px] space-y-5 p-4 lg:p-7">
-        {data ? (
-          <>
-            {/* Main Clean White Overview Card matching Landing Aesthetic */}
-            <section className="rounded-[22px] border border-[#ededf0] bg-white p-6 lg:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <ThreadLogo variant="tile" className="h-6 w-6 shrink-0" />
-                  <span className="text-[14px] font-semibold text-[#111216]">
-                    {data.workspace.name}
-                  </span>
-                  <span className="rounded-full bg-[#f4f4f6] px-2.5 py-0.5 text-[11px] font-medium text-[#71717a]">
-                    {range === "today"
-                      ? "Today"
-                      : range === "7d"
-                      ? "Last 7 days"
-                      : "Last 30 days"}
-                  </span>
-                </div>
+      <div className="flex h-full flex-col overflow-hidden bg-surface">
+        {/* Respond.io Dashboard Header + Range Tabs */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-6 pt-3">
+          <div className="flex items-center gap-6">
+            <div className="pb-2.5">
+              <h1 className="text-[16px] font-semibold text-ink">Dashboard</h1>
+            </div>
 
-                <a
-                  href={ROOT_SITE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#ededf0] bg-[#fafafa] px-3 py-1 text-[11.5px] font-medium text-[#52525b] transition-colors hover:bg-[#f4f4f6] hover:text-[#111216]"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#247bc7]" />
-                  <span>MYCA Parent</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
-              </div>
-
-              {/* Inline 6-KPI Strip */}
-              <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-start lg:gap-11">
-                <div>
-                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#71717a]">
-                    <span>Contacts</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#247bc7]" />
-                  </div>
-                  <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-[#111216] tabular-nums">
-                    {data.kpis.people.toLocaleString()}
-                  </div>
-                  <div className="text-[11px] font-medium text-[#16a34a]">
-                    {data.kpis.peopleDelta}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#71717a]">
-                    <span>Pipeline</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
-                  </div>
-                  <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-[#111216] tabular-nums">
-                    ${data.kpis.revenue.toLocaleString()}
-                  </div>
-                  <div className="text-[11px] font-medium text-[#16a34a]">
-                    {data.kpis.revenueDelta}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#71717a]">
-                    <span>Messages</span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#d4d4d8]" />
-                  </div>
-                  <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-[#111216] tabular-nums">
-                    {data.kpis.messages.toLocaleString()}
-                  </div>
-                  <div className="text-[11px] font-medium text-[#16a34a]">
-                    {data.kpis.messagesDelta}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-[11.5px] font-medium text-[#71717a]">
-                    Booked CR
-                  </div>
-                  <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-[#111216] tabular-nums">
-                    {data.kpis.conversionRate}%
-                  </div>
-                  <div className="text-[11px] text-[#a1a1aa]">
-                    {data.kpis.bookedCount} calls
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-[11.5px] font-medium text-[#71717a]">
-                    AI Handled
-                  </div>
-                  <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-[#111216] tabular-nums">
-                    {data.kpis.aiHandledPct}%
-                  </div>
-                  <div className="text-[11px] text-[#247bc7]">Auto-triaged</div>
-                </div>
-
-                <div>
-                  <div className="text-[11.5px] font-medium text-[#71717a]">
-                    Median FRT
-                  </div>
-                  <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-[#111216] tabular-nums">
-                    {data.kpis.medianFrt}
-                  </div>
-                  <div className="text-[11px] text-[#16a34a]">Instant</div>
-                </div>
-              </div>
-
-              <TimelineChart points={data.timeline} />
-            </section>
-
-            {/* 2x2 Bento Grid matching Landing Page Cards */}
-            <section className="grid gap-5 lg:grid-cols-2">
-              {/* Realtime 30m */}
-              <div className="flex flex-col justify-between rounded-[22px] border border-[#ededf0] bg-white p-6">
-                <div className="flex items-center justify-between text-[13px]">
-                  <span className="text-[#71717a]">
-                    <span className="font-semibold text-[#111216] tabular-nums">
-                      {data.realtime.activeLast30m} active
-                    </span>{" "}
-                    in the last 30m
-                  </span>
-                  <Link
-                    href="/inbox"
-                    className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#71717a] transition-colors hover:text-[#111216]"
+            <div className="flex items-center gap-1" role="tablist">
+              {(
+                [
+                  { key: "today", label: "Today" },
+                  { key: "7d", label: "Last 7 days" },
+                  { key: "30d", label: "Last 30 days" },
+                ] as const
+              ).map((opt) => {
+                const active = range === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setRange(opt.key)}
+                    className={`relative px-3 pb-2.5 text-[13px] font-medium transition-colors ${
+                      active ? "text-[#1a73ff] dark:text-[#60a5fa]" : "text-ink-secondary hover:text-ink"
+                    }`}
                   >
-                    <span>Realtime</span>
-                    <ChevronRight className="h-3.5 w-3.5" />
+                    {opt.label}
+                    {active && (
+                      <span className="absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-[#1a73ff]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 pb-2.5">
+            <a
+              href={ROOT_SITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 rounded-[6px] border border-hairline bg-canvas px-2.5 py-1 text-[12px] font-medium text-ink-secondary hover:text-ink sm:inline-flex"
+            >
+              <span>MYCA Holding</span>
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
+            <Link
+              href="/inbox"
+              className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#1a73ff] px-3 py-1.5 text-[12.5px] font-semibold text-white hover:bg-[#005ce6]"
+            >
+              <span>Open Inbox</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto bg-canvas p-5 lg:p-6">
+          {data ? (
+            <div className="mx-auto max-w-[1200px] space-y-5">
+              {/* Main KPI & Timeline Card */}
+              <section className="rounded-[10px] border border-hairline bg-surface p-5 lg:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-[14px] font-semibold text-ink">
+                    {data.workspace.name} · Conversation & Pipeline Pulse
+                  </div>
+                  <Link
+                    href="/settings?tab=channels"
+                    className="text-[12px] font-medium text-[#1a73ff] dark:text-[#60a5fa] hover:underline"
+                  >
+                    Channel Catalog →
                   </Link>
                 </div>
 
-                <div className="mt-5 flex h-14 items-end gap-1.5 rounded-xl border border-[#f1f1f4] bg-[#fafafa] px-4 py-3">
-                  {data.realtime.bars.map((val, idx) => {
-                    const heightPct = Math.max(
-                      18,
-                      Math.round((val / maxRealtimeBar) * 100)
-                    );
-                    const isPeak = val >= maxRealtimeBar * 0.65;
-                    return (
+                {/* Inline 6-KPI Strip */}
+                <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:flex lg:flex-wrap lg:items-start lg:gap-11">
+                  <div>
+                    <div className="flex items-center gap-1.5 text-[12px] font-medium text-ink-secondary">
+                      <span>Contacts</span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#1a73ff]" />
+                    </div>
+                    <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-ink tabular-nums">
+                      {data.kpis.people.toLocaleString()}
+                    </div>
+                    <div className="text-[11px] font-medium text-[#1f8a4c] dark:text-[#4ade80]">
+                      {data.kpis.peopleDelta}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center gap-1.5 text-[12px] font-medium text-ink-secondary">
+                      <span>Pipeline</span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
+                    </div>
+                    <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-ink tabular-nums">
+                      ${data.kpis.revenue.toLocaleString()}
+                    </div>
+                    <div className="text-[11px] font-medium text-[#1f8a4c] dark:text-[#4ade80]">
+                      {data.kpis.revenueDelta}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="flex items-center gap-1.5 text-[12px] font-medium text-ink-secondary">
+                      <span>Messages</span>
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]" />
+                    </div>
+                    <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-ink tabular-nums">
+                      {data.kpis.messages.toLocaleString()}
+                    </div>
+                    <div className="text-[11px] font-medium text-[#1f8a4c] dark:text-[#4ade80]">
+                      {data.kpis.messagesDelta}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="text-[12px] font-medium text-ink-secondary">Booked CR</div>
+                    <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-ink tabular-nums">
+                      {data.kpis.conversionRate}%
+                    </div>
+                    <div className="text-[11px] text-ink-muted">
+                      {data.kpis.bookedCount} calls
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="text-[12px] font-medium text-ink-secondary">AI Handled</div>
+                    <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-[#7370ff] dark:text-[#a5a3ff] tabular-nums">
+                      {data.kpis.aiHandledPct}%
+                    </div>
+                    <div className="text-[11px] text-[#7370ff] dark:text-[#a5a3ff]">Auto-triaged</div>
+                  </div>
+
+                  <div>
+                    <div className="text-[12px] font-medium text-ink-secondary">Median FRT</div>
+                    <div className="mt-0.5 text-[22px] font-semibold tracking-tight text-ink tabular-nums">
+                      {data.kpis.medianFrt}
+                    </div>
+                    <div className="text-[11px] text-[#1f8a4c] dark:text-[#4ade80]">Instant</div>
+                  </div>
+                </div>
+
+                <TimelineChart points={data.timeline} />
+              </section>
+
+              {/* 2x2 Bento Grid */}
+              <section className="grid gap-5 lg:grid-cols-2">
+                {/* Realtime 30m */}
+                <div className="flex flex-col justify-between rounded-[10px] border border-hairline bg-surface p-5">
+                  <div className="flex items-center justify-between text-[13px]">
+                    <span className="text-ink-secondary">
+                      <span className="font-semibold text-ink tabular-nums">
+                        {data.realtime.activeLast30m} active
+                      </span>{" "}
+                      in the last 30m
+                    </span>
+                    <Link
+                      href="/inbox"
+                      className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#1a73ff] dark:text-[#60a5fa] hover:underline"
+                    >
+                      <span>Realtime</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+
+                  <div className="mt-4 flex h-14 items-end gap-1.5 rounded-[8px] border border-hairline bg-canvas px-4 py-3">
+                    {data.realtime.bars.map((val, idx) => {
+                      const heightPct = Math.max(
+                        18,
+                        Math.round((val / maxRealtimeBar) * 100)
+                      );
+                      const isPeak = val >= maxRealtimeBar * 0.65;
+                      return (
+                        <div key={idx} className="flex flex-1 flex-col items-center gap-1">
+                          <div
+                            className={`w-full max-w-[9px] rounded-full transition-all ${
+                              isPeak ? "bg-[#1a73ff]" : "bg-[#dbe2ec]"
+                            }`}
+                            style={{
+                              height: `${Math.round(heightPct * 0.34)}px`,
+                            }}
+                          />
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              isPeak ? "bg-[#22c55e]" : "bg-transparent"
+                            }`}
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Experience Score */}
+                <div className="flex flex-col justify-between rounded-[10px] border border-hairline bg-surface p-5">
+                  <div className="flex items-center justify-between text-[13px]">
+                    <span className="font-semibold text-ink">Experience Score</span>
+                    <Link
+                      href="/analytics"
+                      className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#1a73ff] dark:text-[#60a5fa] hover:underline"
+                    >
+                      <span>Reports</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+
+                  <div className="mt-4 flex items-center gap-4 rounded-[8px] border border-hairline bg-canvas p-4">
+                    <ExperienceRing score={data.experienceScore.score} />
+                    <div>
+                      <div className="text-[15px] font-semibold text-ink">
+                        {data.experienceScore.label}
+                      </div>
+                      <p className="mt-0.5 text-[12.5px] text-ink-secondary">
+                        {data.experienceScore.healthyChannels}/
+                        {data.experienceScore.totalChannels} channels healthy ·{" "}
+                        {data.experienceScore.avgCsat}/5 CSAT
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Channel Revenue Attribution */}
+                <div className="rounded-[10px] border border-hairline bg-surface p-5">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <div className="text-[12px] font-medium text-ink-secondary">
+                        Revenue by Channel
+                      </div>
+                      <div className="mt-1 flex items-baseline gap-2.5">
+                        <span className="text-[22px] font-semibold tabular-nums text-ink">
+                          ${data.kpis.revenue.toLocaleString()}
+                        </span>
+                        <span className="text-[11.5px] font-medium text-[#1f8a4c] dark:text-[#4ade80]">
+                          {data.kpis.revenueDelta}
+                        </span>
+                      </div>
+                    </div>
+                    <Link
+                      href="/settings?tab=channels"
+                      className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#1a73ff] dark:text-[#60a5fa] hover:underline"
+                    >
+                      <span>Channels</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+
+                  <div className="mt-4 space-y-2 rounded-[8px] border border-hairline bg-canvas p-3">
+                    {data.channelAttribution.slice(0, 5).map((ch) => (
                       <div
-                        key={idx}
-                        className="flex flex-1 flex-col items-center gap-1"
+                        key={ch.id}
+                        className="relative flex items-center justify-between overflow-hidden rounded-[6px] bg-surface px-3 py-2 text-[12.5px]"
                       >
                         <div
-                          className={`w-full max-w-[9px] rounded-full transition-all ${
-                            isPeak ? "bg-[#247bc7]" : "bg-[#e4e4e7]"
-                          }`}
-                          style={{
-                            height: `${Math.round(heightPct * 0.34)}px`,
-                          }}
+                          className="absolute inset-y-0 left-0 bg-[#e7f7ec] dark:bg-[#113124]"
+                          style={{ width: `${Math.max(8, ch.sharePct)}%` }}
                         />
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${
-                            isPeak ? "bg-[#22c55e]" : "bg-transparent"
-                          }`}
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Experience Score */}
-              <div className="flex flex-col justify-between rounded-[22px] border border-[#ededf0] bg-white p-6">
-                <div className="flex items-center justify-between text-[13px]">
-                  <span className="font-medium text-[#111216]">
-                    Experience Score
-                  </span>
-                  <Link
-                    href="/analytics"
-                    className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#71717a] transition-colors hover:text-[#111216]"
-                  >
-                    <span>Performance</span>
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-
-                <div className="mt-4 flex items-center gap-4 rounded-xl border border-[#f1f1f4] bg-[#fafafa] p-4">
-                  <ExperienceRing score={data.experienceScore.score} />
-                  <div>
-                    <div className="text-[15px] font-semibold text-[#111216]">
-                      {data.experienceScore.label}
-                    </div>
-                    <p className="mt-0.5 text-[12.5px] text-[#71717a]">
-                      {data.experienceScore.healthyChannels}/
-                      {data.experienceScore.totalChannels} channels healthy ·{" "}
-                      {data.experienceScore.avgCsat}/5 CSAT
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Channel Revenue Attribution */}
-              <div className="rounded-[22px] border border-[#ededf0] bg-white p-6">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <div className="text-[12px] font-medium text-[#71717a]">
-                      Revenue by Channel
-                    </div>
-                    <div className="mt-1 flex items-baseline gap-2.5">
-                      <span className="text-[24px] font-semibold tabular-nums text-[#111216]">
-                        ${data.kpis.revenue.toLocaleString()}
-                      </span>
-                      <span className="text-[11.5px] font-medium text-[#16a34a]">
-                        {data.kpis.revenueDelta}
-                      </span>
-                    </div>
-                  </div>
-                  <Link
-                    href="/settings"
-                    className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#71717a] transition-colors hover:text-[#111216]"
-                  >
-                    <span>Channels</span>
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-
-                <div className="mt-4 space-y-2 rounded-2xl border border-[#f1f1f4] bg-[#fafafa] p-3">
-                  {data.channelAttribution.slice(0, 5).map((ch) => (
-                    <div
-                      key={ch.id}
-                      className="relative flex items-center justify-between overflow-hidden rounded-lg bg-white px-3 py-2 text-[12.5px]"
-                    >
-                      <div
-                        className="absolute inset-y-0 left-0 bg-[#dcfce7]"
-                        style={{ width: `${Math.max(8, ch.sharePct)}%` }}
-                      />
-                      <div className="relative z-10 flex items-center gap-2">
-                        <ChannelBadge channel={ch.id} />
-                        <span className="text-[11px] text-[#71717a]">
-                          {ch.messages.toLocaleString()} msgs
-                        </span>
-                      </div>
-                      <span className="relative z-10 font-semibold tabular-nums text-[#111216]">
-                        {ch.revenue > 0 ? `$${ch.revenue.toLocaleString()}` : "—"}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Recent Contact Profiles */}
-              <div className="rounded-[22px] border border-[#ededf0] bg-white p-6">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <div className="text-[12px] font-medium text-[#71717a]">
-                      Recent Contact Profiles
-                    </div>
-                    <div className="mt-1 flex items-baseline gap-2.5">
-                      <span className="text-[24px] font-semibold tabular-nums text-[#111216]">
-                        {data.kpis.people}
-                      </span>
-                      <span className="text-[11.5px] font-medium text-[#247bc7]">
-                        {data.kpis.conversionRate}% booked CR
-                      </span>
-                    </div>
-                  </div>
-                  <Link
-                    href="/contacts"
-                    className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#71717a] transition-colors hover:text-[#111216]"
-                  >
-                    <span>Profiles</span>
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-
-                <div className="mt-4 divide-y divide-[#f1f1f4] rounded-2xl border border-[#f1f1f4] bg-[#fafafa] px-4">
-                  {data.recentContacts.slice(0, 5).map((contact) => (
-                    <Link
-                      key={contact.id}
-                      href={contact.conversationId ? "/inbox" : "/contacts"}
-                      className="flex items-center justify-between py-2.5 text-[12.5px] transition-colors hover:opacity-80"
-                    >
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#eaf3fc] text-[10.5px] font-semibold text-[#1b609d]">
-                          {getInitials(contact.name)}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="truncate font-medium text-[#111216]">
-                            {contact.name}
-                          </div>
-                          {contact.company && (
-                            <div className="truncate text-[11px] text-[#71717a]">
-                              {contact.company}
-                            </div>
-                          )}
+                        <div className="relative z-10 flex items-center gap-2">
+                          <ChannelBadge channel={ch.id} />
+                          <span className="text-[11px] text-ink-secondary">
+                            {ch.messages.toLocaleString()} msgs
+                          </span>
                         </div>
-                      </div>
-
-                      <div className="flex shrink-0 items-center gap-3">
-                        <ChannelBadge channel={contact.channel} compact />
-                        <span
-                          className={`w-16 text-right font-semibold tabular-nums ${
-                            contact.dealValue > 0
-                              ? "text-[#16a34a]"
-                              : "text-[#a1a1aa]"
-                          }`}
-                        >
-                          ${contact.dealValue.toLocaleString()}
-                        </span>
-                        <span className="w-8 text-right text-[11px] text-[#a1a1aa] tabular-nums">
-                          {formatRelativeTime(contact.lastSeenAt)}
+                        <span className="relative z-10 font-semibold tabular-nums text-ink">
+                          {ch.revenue > 0 ? `$${ch.revenue.toLocaleString()}` : "—"}
                         </span>
                       </div>
-                    </Link>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </section>
-          </>
-        ) : (
-          <div className="rounded-[22px] border border-[#ededf0] bg-white p-10 text-center text-[13px] text-[#71717a]">
-            Loading dashboard...
-          </div>
-        )}
+
+                {/* Recent Contact Profiles */}
+                <div className="rounded-[10px] border border-hairline bg-surface p-5">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <div className="text-[12px] font-medium text-ink-secondary">
+                        Recent Contact Profiles
+                      </div>
+                      <div className="mt-1 flex items-baseline gap-2.5">
+                        <span className="text-[22px] font-semibold tabular-nums text-ink">
+                          {data.kpis.people}
+                        </span>
+                        <span className="text-[11.5px] font-medium text-[#1a73ff] dark:text-[#60a5fa]">
+                          {data.kpis.conversionRate}% booked CR
+                        </span>
+                      </div>
+                    </div>
+                    <Link
+                      href="/contacts"
+                      className="inline-flex items-center gap-0.5 text-[12px] font-medium text-[#1a73ff] dark:text-[#60a5fa] hover:underline"
+                    >
+                      <span>Contacts</span>
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+
+                  <div className="mt-4 divide-y divide-hairline rounded-[8px] border border-hairline bg-canvas px-3.5">
+                    {data.recentContacts.slice(0, 5).map((contact) => (
+                      <Link
+                        key={contact.id}
+                        href={contact.conversationId ? "/inbox" : "/contacts"}
+                        className="flex items-center justify-between py-2.5 text-[12.5px] transition-colors hover:opacity-80"
+                      >
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#dceaff] dark:bg-[#1e3152] text-[10.5px] font-semibold text-[#1a73ff] dark:text-[#60a5fa]">
+                            {getInitials(contact.name)}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="truncate font-medium text-ink">
+                              {contact.name}
+                            </div>
+                            {contact.company && (
+                              <div className="truncate text-[11px] text-ink-secondary">
+                                {contact.company}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="flex shrink-0 items-center gap-3">
+                          <ChannelBadge channel={contact.channel} compact />
+                          <span
+                            className={`w-16 text-right font-semibold tabular-nums ${
+                              contact.dealValue > 0 ? "text-[#1f8a4c] dark:text-[#4ade80]" : "text-ink-muted"
+                            }`}
+                          >
+                            ${contact.dealValue.toLocaleString()}
+                          </span>
+                          <span className="w-8 text-right text-[11px] text-ink-muted tabular-nums">
+                            {formatRelativeTime(contact.lastSeenAt)}
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            </div>
+          ) : (
+            <div className="rounded-[10px] border border-hairline bg-surface p-10 text-center text-[13px] text-ink-secondary">
+              Loading dashboard...
+            </div>
+          )}
+        </div>
       </div>
     </AppShell>
   );
